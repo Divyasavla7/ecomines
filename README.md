@@ -1,0 +1,2 @@
+# ecomines
+open LCA
