@@ -1,5 +1,6 @@
 
 from pathlib import Path
+import os
 import sqlite3
 import json
 from datetime import datetime, timezone
@@ -67,12 +68,20 @@ app = FastAPI(
     version="0.1.0",
 )
 
+default_origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "https://ecomines-frontend.onrender.com",
+]
+extra_origins = [
+    origin.strip().rstrip("/")
+    for origin in os.getenv("CORS_ORIGINS", "").split(",")
+    if origin.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-    ],
+    allow_origins=list(dict.fromkeys(default_origins + extra_origins)),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

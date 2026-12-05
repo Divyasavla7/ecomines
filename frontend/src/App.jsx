@@ -17,7 +17,9 @@ import {
 } from "recharts";
 import "./App.css";
 
-const api = axios.create({ baseURL: "http://localhost:8000/api" });
+const rawApiUrl = (import.meta.env.VITE_API_URL || "http://localhost:8000/api").replace(/\/+$/, "");
+const apiBaseUrl = rawApiUrl.endsWith("/api") ? rawApiUrl : `${rawApiUrl}/api`;
+const api = axios.create({ baseURL: apiBaseUrl });
 
 const navigation = [
   { label: "Dashboard", icon: LayoutDashboard },
